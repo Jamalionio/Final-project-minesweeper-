@@ -72,11 +72,11 @@ Player types one command per turn ( not case-sensative ):
 | File | Content |
 | --- | --- |
 | main.py | main|
-| play.py | play_game, choose_level |
+| play.py | play_game, choose_level, choose_colours |
 | board.py | create_board, new_state, show_help |
 | logic.py | toggle_flag, check_win, check_loss |
 | neighbor.py | neighbors, count_adjacent, compute_numbers |
-| input_output.py | parse_command, display_board |
+| input_output.py | parse_command, display_board, colour |
 | core.py | place_mines, reveal |
 | tests.py | tests for all functions above |
 
