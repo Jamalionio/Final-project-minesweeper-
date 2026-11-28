@@ -49,7 +49,7 @@ def reveal(cell, state):
         return (False, "You cannot open revealed cell, choose another one!")
         
     if cell in state["flags"]:
-        return (False, "You cannot open the flagged cell, remove flag fom there or choose another cell!")
+        return (False, "You cannot open the flagged cell, remove flag from there or choose another cell!")
         
     if cell in state["mines"]:
         state["hit"] = cell 
@@ -70,7 +70,7 @@ def reveal(cell, state):
         state["revealed"].add((row, colm))
         if num == 0:
             state["board"][row][colm] = "."
-            for c in neighbor(row, colm, state["rows"], state["cols"]):
+            for c in neighbors(row, colm, state["rows"], state["cols"]):
                 if c not in state["revealed"] and c not in state["flags"]:
                     stack.append(c)
         else:
