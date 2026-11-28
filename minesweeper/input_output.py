@@ -71,6 +71,7 @@ def display_board(state, show_mines, use_colours):
     Parameters:
         state (dict): game state
         show_mines (bool): whether to show the mines
+        use_colours (bool): whether to use colours 
     '''
 
     rows=state["rows"]
