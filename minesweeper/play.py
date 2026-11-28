@@ -46,6 +46,13 @@ def choose_level():
     return rows, cols, nb_mines
 
 def choose_colours():
+    '''Ask whether to use colours
+
+    Ask again if input is wrong
+
+    Returns: 
+        True if answer is yes, False if no 
+    '''
     answer = input("Would you like to apply colours?\nY/N or YES/NO: ").strip().lower()
     while answer not in ("y", "yes", "no", "n"):
         answer = input("Invalid value\nTry again, use colours Y/N: ").strip().lower()
