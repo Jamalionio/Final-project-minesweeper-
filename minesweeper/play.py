@@ -45,6 +45,12 @@ def choose_level():
 
     return rows, cols, nb_mines
 
+def choose_colours():
+    answer = input("Would you like to apply colours?\nY/N or YES/NO: ").strip().lower()
+    while answer not in ("y", "yes", "no", "n"):
+        answer = input("Invalid value\nTry again, use colours Y/N: ").strip().lower()
+    return answer in ("y", "yes")
+
 def play_game():
     '''Play one full game: choose level, loop on commands until the end.
 
@@ -59,8 +65,9 @@ def play_game():
     rows, cols, nb_mines = choose_level()
     state = new_state(rows, cols, nb_mines)
     show_mines = False
+    use_colours = choose_colours()
     while True:
-        display_board(state, show_mines)
+        display_board(state, show_mines, use_colours)
         action = input("Command (R cell / F cell / D / H / Q): ")
         command, cell, error = parse_command(action, rows, cols)
 
@@ -69,7 +76,7 @@ def play_game():
             continue
 
         if command == "Q":
-            display_board(state, True)
+            display_board(state, True, use_colours)
             print("You have quit the game")
             break
 
@@ -91,10 +98,10 @@ def play_game():
             continue
 
         if check_loss(state):
-            display_board(state, True)
+            display_board(state, True, use_colours)
             print("BOOOM!!!\nYou hit a mine. You lost :(")
             break
         if check_win(state):
-            display_board(state, True)
+            display_board(state, True, use_colours)
             print("Congratulations, You won!!!")
             break
