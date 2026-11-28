@@ -10,7 +10,8 @@ def main():
   '''
   Menu : start a game , then ask "play again ?" or quit 
 
-  return True if player prefers to end game 
+  Returns:
+      True if player prefers to end game 
   '''
   while True:
     play_game()
