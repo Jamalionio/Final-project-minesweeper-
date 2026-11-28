@@ -1,7 +1,10 @@
 '''logic.py - flags and end-of-game checks.
 
-Owner: Your name 
+Owner: Sevida Ibrahimova
 '''
+
+FLAG = "F"
+HIDDEN = "#"
 
 
 def toggle_flag(cell, state):
@@ -18,7 +21,18 @@ def toggle_flag(cell, state):
         tuple: (ok, message). (True, "") if done,
                (False, "text of the error") if the cell is revealed.
     '''
-    pass
+    if cell in state["revealed"]:
+        return False, "Cell is already revealed."
+
+    row, col = cell
+    if cell in state["flags"]:
+        state["flags"].remove(cell)
+        state["board"][row][col] = HIDDEN
+    else:
+        state["flags"].add(cell)
+        state["board"][row][col] = FLAG
+
+    return True, ""
 
 
 def check_win(state):
@@ -30,7 +44,8 @@ def check_win(state):
     Returns:
         bool: True if the game is won
     '''
-    pass
+    safe_cells = state["rows"] * state["cols"] - state["nb_mines"]
+    return len(state["revealed"]) == safe_cells and not state["game_over"]
 
 
 def check_loss(state):
@@ -42,4 +57,4 @@ def check_loss(state):
     Returns:
         bool: True if the game is lost
     '''
-    pass
+    return state["game_over"]
