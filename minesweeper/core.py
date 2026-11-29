@@ -8,12 +8,13 @@ import random
 from neighbor import neighbors, compute_numbers
 
 
-def place_mines(rows, cols, nb_mines, safe_cell):
+def place_mines(rows, cols, nb_mines, safe_zone, safe_cell):
     '''Randomly place the mines, never on safe_cell.
 
     Parameters:
         rows, cols (int): board size
         nb_mines (int): number of mines to place
+        safe_zone (set): set of (row, col) of safe cell's neigbors
         safe_cell (tuple): (row, col) of the first revealed cell
 
     Returns:
@@ -23,7 +24,7 @@ def place_mines(rows, cols, nb_mines, safe_cell):
     mines = set()
     while len(mines) < nb_mines:
         mine = (random.randint(0, rows - 1), random.randint(0, cols - 1))
-        if mine == safe_cell or mine in mines:
+        if mine in safe_zone or mine == safe_cell or mine in mines:
                 continue
         mines.add(mine)
 
@@ -57,7 +58,8 @@ def reveal(cell, state):
         return (True, "")
         
     if state["first_move"]:
-        state["mines"] = place_mines(state["rows"], state["cols"], state["nb_mines"], cell)
+        safe_zone = neighbors(cell[0], cell[1], state["rows"], state["cols"])
+        state["mines"] = place_mines(state["rows"], state["cols"], state["nb_mines"], safe_zone, cell)
         state["numbers"] = compute_numbers(state["rows"], state["cols"], state["mines"])
         state["first_move"] = False
         
