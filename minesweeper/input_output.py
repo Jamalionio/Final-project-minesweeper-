@@ -123,7 +123,7 @@ def display_board(state, show_mines, use_colours):
                 sign=board[i][z]
             else:
                 sign="#"
-            print(colour(sign, use_colours),end=" ")
+            print(colours(sign, use_colours),end=" ")
         print()
     left=nb_mines-len(flags)
     print("Mines left:",left)
