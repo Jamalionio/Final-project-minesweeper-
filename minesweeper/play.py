@@ -74,6 +74,8 @@ def play_game():
     state = new_state(rows, cols, nb_mines)
     show_mines = False
     use_colours = choose_colours()
+    debug = False
+    start = None
     while True:
         display_board(state, show_mines, use_colours)
         action = input("Command (R cell / F cell / D / H / Q): ")
@@ -94,11 +96,13 @@ def play_game():
 
         if command == "D":
             show_mines = not show_mines
+            debug = True
             continue
 
         if command == "R":
             ok, message = reveal(cell, state)
-            # make a variable of initial time (Aydan), before create a start variable which value willb be None to record initial time only once (obviously)
+            if start is None:
+                start = time.time()
         else:
             ok, message = toggle_flag(cell, state)
 
@@ -109,12 +113,12 @@ def play_game():
         if check_loss(state):
             display_board(state, True, use_colours)
             print("BOOOM!!!\nYou hit a mine. You lost :(")
-            #Create a variable of final time (Aydan)
-            #print the whole time of that game, like "Time: "
+            end = time.time()
+            print(f"Time: {end - start}")
             break
         if check_win(state):
             display_board(state, True, use_colours)
             print("Congratulations, You won!!!")
-            #Create a variable of final time (Aydan)
-            #print the whole time of that game, like  "Your time: "
+            end = time.time()
+            print(f"Your time {end - start}")
             break
