@@ -44,10 +44,23 @@ def parse_command(text, rows, cols):
             return(None,None,"This cell is not on the board")
         return(cmd,(row,col),None)
     return(None,None,"Unknown command")
--------------------------------------------------
-COLOURS = {#Write dictionary with all colours and signs that we need using ANSI codes}
+    
+COLOURS = {
+    "1": "\033[94m",   # blue
+    "2": "\033[92m",   # green
+    "3": "\033[91m",   # red
+    "4": "\033[34m",   # dark blue
+    "5": "\033[31m",   # dark red
+    "6": "\033[36m",   # cyan
+    "7": "\033[95m",   # purple
+    "8": "\033[90m",   # grey
+    "F": "\033[93m",   # yellow (flag)
+    "W": "\033[93m",   # yellow (wrong flag)
+    "*": "\033[91m",   # red (mine)
+    "X": "\033[41m",   # red background (hit mine)
+}
 
-RESET = ()#Learn about these colours, and why we need reset#
+RESET = "\033[0m"
 
 def colours(sign, use_colours):
     '''Wrap one bord sign in its colour
@@ -58,8 +71,11 @@ def colours(sign, use_colours):
     Returns:
         str: the sign with colour or unchanged if use_colours is False
     '''
-    pass
-----------------------------------------------------
+    if not use_colours:
+        return sign
+    if sign not in COLOURS:
+        return sign
+    return COLOURS[sign] + sign + RESET
 
 def display_board(state, show_mines, use_colours):
     '''Print the board with column letters, row numbers and mines left.
