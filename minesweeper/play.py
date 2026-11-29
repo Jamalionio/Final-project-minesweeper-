@@ -98,7 +98,7 @@ def play_game():
 
         if command == "R":
             ok, message = reveal(cell, state)
-            # make a variable of initial time (Aydan)
+            # make a variable of initial time (Aydan), before create a start variable which value willb be None to record initial time only once (obviously)
         else:
             ok, message = toggle_flag(cell, state)
 
