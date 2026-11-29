@@ -28,13 +28,27 @@ def choose_level():
     for key in LEVELS:
         dif, rows, cols, nb_mines = LEVELS[key]
         print(f"{key} - {dif} ({rows} X {cols}, {nb_mines} mines)")
+    print("4 - Custom (Your optional rows X cols)")
 
-    level = input("Choose level (1/2/3): ").strip()
-    while level not in LEVELS:
+    level = input("Choose level (1/2/3/4): ").strip()
+    while level not in ("1", "2", "3", "4"):
         print("Invalid value")
-        level = input("Try again, (1/2/3): ").strip()
-        
-    dif, rows, cols, nb_mines = LEVELS[level]
+        level = input("Try again, (1/2/3/4): ").strip()
+
+    if level ==  "4":
+        c_rows = input("Choose the number of rows, minimum 5 , maximum 20: ").strip()
+        while not c_rows.isdecimal() or not 5 <= int(c_rows) <= 20:
+            print("Invalid value")
+            c_rows = input("Try again, choose the number of rows, minimum 5 , maximum 20: ").strip()
+        c_cols = input("Choose the number of columns, minimum 5 , maximum 20: ").strip()
+        while not c_cols.isdecimal() or not 5 <= int(c_cols) <= 20:
+            print("Invalid value")
+            c_cols = input("Try again, choose the number of columns, minimum 5 , maximum 20: ").strip()
+
+        rows, cols, nb_mines = int(c_rows), int(c_cols), int(int(c_rows) * int(c_cols) * 0.25)
+
+    else:
+        dif, rows, cols, nb_mines = LEVELS[level]
 
     seed = input("Choose optional seed or leave it empty: ").strip()
     while seed and not seed.isdecimal():
