@@ -88,7 +88,6 @@ def play_game():
     state = new_state(rows, cols, nb_mines)
     show_mines = False
     use_colours = choose_colours()
-    debug = False
     start = None
     while True:
         display_board(state, show_mines, use_colours)
@@ -110,7 +109,6 @@ def play_game():
 
         if command == "D":
             show_mines = not show_mines
-            debug = True
             continue
 
         if command == "R":
