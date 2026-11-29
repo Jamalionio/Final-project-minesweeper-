@@ -5,6 +5,7 @@ Team rules: see README.md (coordinates are (row, col), counted from zero).
 '''
 
 import random
+import time 
 
 from board import new_state, show_help
 from logic import toggle_flag, check_win, check_loss
@@ -73,6 +74,7 @@ def play_game():
     state = new_state(rows, cols, nb_mines)
     show_mines = False
     use_colours = choose_colours()
+    # make a variable of initial time (Aydan)
     while True:
         display_board(state, show_mines, use_colours)
         action = input("Command (R cell / F cell / D / H / Q): ")
@@ -111,4 +113,5 @@ def play_game():
         if check_win(state):
             display_board(state, True, use_colours)
             print("Congratulations, You won!!!")
+            #Create a variable if final time (Aydan)
             break
